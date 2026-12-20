@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3b2118">
+  <meta name="description" content="MR Guloseimas — Mais que doces, momentos felizes!">
+  <title>MR Guloseimas | Cardápio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#inicio">
+      <span class="brand-logo">MR</span>
+      <span><b>MR GULOSEIMAS</b><small>Mais que doces, momentos felizes!</small></span>
+    </a>
+    <button class="header-cart" id="openCart" aria-label="Abrir sacola">
+      <span>♧</span><span class="cart-word">Minha sacola</span><b id="cartCount">0</b>
+    </button>
+  </div>
+</header>
+
+<main class="container" id="inicio">
+  <section class="hero">
+    <div class="hero-content">
+      <span class="kicker">UM CARINHO EM CADA DOCE</span>
+      <h1>Seu momento<br><em>mais doce.</em></h1>
+      <p>Escolha suas delícias favoritas e monte seu pedido com carinho.</p>
+      <a href="#cardapio" class="hero-link">Explorar cardápio <span>↓</span></a>
+    </div>
+    <div class="hero-seal"><span>MR</span><small>FEITO COM<br>CARINHO</small></div>
+  </section>
+
+  <section class="featured" id="destaques">
+    <div class="section-title"><div><span class="kicker">ESCOLHAS ESPECIAIS</span><h2>Em destaque</h2></div><span class="title-note">Um mimo para o seu dia</span></div>
+    <div class="featured-grid">
+      <article class="feature-card feature-one">
+        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=85" alt="Bolo de chocolate" onerror="this.style.display='none'">
+        <div><span>PARA ADOÇAR O DIA</span><h3>Feito para<br>compartilhar.</h3><a href="#cardapio">Ver delícias ↗</a></div>
+      </article>
+      <article class="feature-card feature-two">
+        <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=1000&q=85" alt="Doces de chocolate" onerror="this.style.display='none'">
+        <div><span>PEQUENOS PRAZERES</span><h3>Um doce<br>de cada vez.</h3><a href="#cardapio">Escolher agora ↗</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="menu-section" id="cardapio">
+    <div class="section-title menu-heading"><div><span class="kicker">FEITO COM CARINHO</span><h2>Nosso cardápio</h2><p>Encontre seu próximo doce favorito.</p></div></div>
+    <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="O que você está procurando?"></label>
+    <nav class="categories" id="categoryNav" aria-label="Categorias">
+      <button class="category-chip active" data-category="Todos">Todos</button>
+      <button class="category-chip" data-category="Brigadeiros">Brigadeiros</button>
+      <button class="category-chip" data-category="Bolos">Bolos</button>
+      <button class="category-chip" data-category="Tortas">Tortas</button>
+      <button class="category-chip" data-category="Outras delícias">Outras delícias</button>
+    </nav>
+    <div id="productSections"></div>
+    <div class="empty-state hidden" id="emptyState"><span>🍰</span><h3>Não encontramos esse doce</h3><p>Tente outra busca ou categoria.</p></div>
+  </section>
+</main>
+
+<footer><div class="footer-logo">MR <b>GULOSEIMAS</b></div><p>Mais que doces, momentos felizes!</p><small>Cardápio demonstrativo. Consulte disponibilidade e valores com a loja.</small></footer>
+
+<nav class="bottom-nav" aria-label="Navegação principal">
+  <a class="bottom-link active" href="#inicio"><span>⌂</span><small>Início</small></a>
+  <a class="bottom-link" href="#cardapio"><span>▤</span><small>Cardápio</small></a>
+  <a class="bottom-link" href="#destaques"><span>♡</span><small>Destaques</small></a>
+  <button class="bottom-link" id="openCartBottom"><span>♧<i id="bottomCount">0</i></span><small>Sacola</small></button>
+</nav>
+
+<div class="backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="cartDrawer" aria-hidden="true">
+  <div class="drawer-head"><div><span class="kicker">SEU PEDIDO</span><h2>Minha sacola</h2></div><button id="closeCart" class="close" aria-label="Fechar">×</button></div>
+  <div class="cart-items" id="cartItems"><div class="cart-empty"><span>🧁</span><b>Sua sacola está vazia</b><p>Adicione suas delícias favoritas.</p></div></div>
+  <div class="drawer-foot"><label class="note-label" for="orderNote">Observações do pedido (opcional)</label><textarea id="orderNote" rows="2" placeholder="Ex.: retirar às 15h, sem granulado..."></textarea>
+    <div class="total"><span>Total</span><b id="cartTotal">R$ 0,00</b></div>
+    <button class="checkout" id="checkoutButton">Finalizar pelo WhatsApp <span>↗</span></button>
+    <small>O pedido será enviado para confirmação da loja.</small>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body></html>
